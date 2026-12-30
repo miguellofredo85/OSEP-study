@@ -25,6 +25,7 @@ This can also serve as an excellent tool for lateral movement that will blend in
 Although RDP was designed for system administrators, it can also be abused by attackers. For example, if we have gained access to clear text credentials for a domain user and that user is a local administrator of the target machine, we can simply use `mstsc.exe` (the native RDP application) to gain access to that machine.
 
 Let's take a moment to demonstrate this. We'll connect to the Windows 10 client as the `dave` user from our Kali machine with `rdesktop`. From there, we'll run `mstsc.exe` and connect to `appsrv01` as shown in Figure 1.
+<img width="1083" height="479" alt="image" src="https://github.com/user-attachments/assets/58660481-e2e0-4c8b-90fb-cafe342393fe" />
 
 > *Figure 1: Performing a regular RDP login*
 
@@ -81,6 +82,7 @@ In an attempt to prevent attackers from stealing credentials on a compromised se
 A network login does not require clear text credentials and will not store them in memory, essentially disabling single sign-on. This type of login is commonly used by service accounts.
 
 We can use restricted admin mode by supplying the `/restrictedadmin` argument to `mstsc.exe`. When we supply this argument, the current login session is used to authenticate the session as shown in Figure 2. Note that we do not enter a password for this transaction.
+<img width="517" height="322" alt="image" src="https://github.com/user-attachments/assets/e7db5da5-14f0-45a0-9ab7-7eeb2387ed86" />
 
 > *Figure 2: RDP login with restricted admin mode*
 
@@ -155,6 +157,7 @@ NTLM    : 2892d26cdf84d7a70e2eb3b9f05c425e
 *Listing 4 - Launching a mstsc.exe process in the context of the admin user*
 
 Once the command finishes, an instance of `mstsc` opens as shown in Figure 3.
+<img width="541" height="332" alt="image" src="https://github.com/user-attachments/assets/5dbbb4cd-c1d6-4eed-8bfa-c93409c10304" />
 
 > *Figure 3: RDP login with restricted admin mode as admin*
 
@@ -172,6 +175,7 @@ Remove-ItemProperty -Path "HKLM:\System\CurrentControlSet\Control\Lsa" -Name Dis
 *Listing 5 - Deleting registry key required to use restricted admin mode*
 
 With restricted admin mode disabled, we'll verify that we indeed can no longer log in by first logging out of the RDP session on `appsrv01` and immediately relaunching it from Mimikatz. When we click **Connect**, we are presented with the error message shown in Figure 4, which indicates that restricted admin mode is disabled:
+<img width="641" height="242" alt="image" src="https://github.com/user-attachments/assets/48fa63ff-7227-4b9d-8290-9443d7013d76" />
 
 > *Figure 4: RDP login with restricted admin mode is blocked*
 
@@ -258,6 +262,7 @@ NAT is typically implemented at the company edge firewall and segments internal 
 For example, if we have compromised an internal workstation through a phishing attack as shown in Figure 5, we will not be able to obtain a Remote Desktop session on that system even if we have the clear text credentials.
 
 However, we could establish an egress network connection from the compromised internal client to our attack machine and leverage this connection as a tunnel for other traffic, such as an RDP session.
+<img width="928" height="714" alt="image" src="https://github.com/user-attachments/assets/7f046803-fcf0-413f-b2f1-8bf7c8ecc914" />
 
 > *Figure 5: Direct access to internal computers is blocked from the Internet*
 
@@ -851,6 +856,7 @@ bool bResult = ChangeServiceConfigA(schService, 0xffffffff, 3, 0, payload, null,
 *Listing 36 - Code to call ChangeServiceConfig*
 
 Once the proof of concept is compiled, we can execute it on the Windows 10 client in the context of the `dave` user. This will change the service binary of `SensorService` to `notepad.exe`. We can log in to `appsrv01` and verify this as shown in Figure 6 from the services manager.
+<img width="405" height="266" alt="image" src="https://github.com/user-attachments/assets/07dfb14e-caac-4355-a069-2907dc34e96e" />
 
 > *Figure 6: SensorService service binary is changed to notepad*
 
@@ -884,6 +890,7 @@ bResult = StartService(schService, 0, null);
 *Listing 39 - Code to call StartService*
 
 Once this code has been added to the project, we can compile and execute it in the context of the `dave` user. On `appsrv01`, we find the Notepad process running as `SYSTEM`:
+<img width="760" height="206" alt="image" src="https://github.com/user-attachments/assets/98785c78-94ac-47d9-847e-d2f6b1323650" />
 
 > *Figure 7: Notepad started from SensorService service*
 
