@@ -1,3 +1,19 @@
+Detailed Summary: Windows Lateral Movement — Key Points for OSEP
+Core Concept
+Once initial access is obtained, lateral movement is used to compromise additional Windows hosts, escalate privilege, or access sensitive data. Most Windows lateral movement techniques rely on NTLM hash reuse or Kerberos ticket reuse, and typically require local administrator access on the target. The main techniques covered are:
+
+RDP abuse
+
+RDP with restricted admin mode and pass-the-hash
+
+Reverse RDP proxying through tunnels
+
+RDP as a console via SharpRDP
+
+Clear-text credential theft from mstsc.exe using RdpThief
+
+Fileless lateral movement via service control manager APIs / SCShell
+
 # Windows Lateral Movement
 
 Gaining access to a client workstation or a server is only the first step in a typical penetration test. Once we gain initial access, our goal is to compromise more of the organization's assets, either to obtain more privileged access, or gain access to confidential information. The course of action is dictated by the goals of the test.
